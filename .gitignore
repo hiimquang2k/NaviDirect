@@ -1,0 +1,12 @@
+naviframe/weights/
+naviframe/shaders/out/
+naviframe/prep.h
+naviframe/convert.h
+naviframe/merge.h
+naviframe/exact.h
+*.res
+*.obj
+*.exp
+*.lib
+*.dll
+*.exe
