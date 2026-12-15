@@ -10,6 +10,10 @@ FSR 4 does not support. It has two parts:
 
 It is an independent, unofficial project, not affiliated with or endorsed by AMD.
 
+> **Status: in development.** NaviFrame is a beta. It has been tested with test scenes on one card (RX 5700 XT) and
+> one game (The Witcher 3); expect rough edges, and use **Restore AMD** if anything looks wrong. Reports are welcome
+> in Issues.
+
 ## Requirements
 
 - A DX12 game that uses AMD's split FidelityFX DX12 DLLs, loader `amd_fidelityfx_loader_dx12.dll` version 2.3.0.2740,
