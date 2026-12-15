@@ -16,7 +16,11 @@ It is an independent, unofficial project, not affiliated with or endorsed by AMD
   with `amd_fidelityfx_framegeneration_dx12.dll` next to it. Developed and tested with **The Witcher 3 (DX12)**.
   Games that build FSR into their own files, or use another loader version, are not supported.
 - 1920×1080 SDR output, one generated frame per real frame.
-- A GPU with shader model 6.6 and 32-wide waves (RDNA 1 or newer). Tuned on the RX 5700 XT.
+- A GPU with shader model 6.6 and 32-wide waves, with a current driver. **Tested on the RX 5700 XT.** Other RX 5000
+  cards (RX 5700, 5600 XT, 5500 XT, 5300 and laptop RX 5000M) use the same RDNA 1 design and should work, but are
+  untested; please report your results in Issues. Newer Radeon cards also meet the requirements but are untested.
+- About 270 MB of video memory (AMD's own frame generation uses about 220 MB), and at least 512 MB free when the game
+  starts frame generation; otherwise NaviFrame steps aside and AMD's frame generation runs instead.
 - Offline single-player only. Do not use it with anti-cheat.
 
 ## Install
@@ -45,7 +49,9 @@ distant scenery moves per real frame.
 | 1.4× his distance | 2.0 / 0.1 | 2.3 / 0.0 | 9.6 / 2.2 | 9.9 / 0.0 |
 
 "AMD FG" is AMD's frame generation, the one the game ships, run on the same GPU. GPU time per generated 1080p frame on
-the RX 5700 XT is about 1.65 ms.
+the RX 5700 XT is about 1.65 ms. Expect roughly 1.8–2.1 ms on an RX 5700 or 5600 XT and 3–3.5 ms on an RX 5500 XT
+or 5300 (estimates from compute units and memory bandwidth, not measured). At 120 fps output a frame lasts 8.3 ms,
+so the gain from frame generation is smaller on the smaller cards.
 
 **Known limits.** In very fast turns, scenery hidden in both real frames is filled with a blur of the surrounding
 background, which can look like a soft smudge beside a character. Test scenes are synthetic: no hair, cloth or the game's
