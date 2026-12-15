@@ -130,7 +130,7 @@ class Center {
   var ui=new Center();ui.Pick(live);ui.Scan();
   // The fixture holds Adaptive 4.15 and NaviFrame 2.20: both are recognised and kept until another choice is made.
   Provider.Check(ui.current[0]==15&&ui.current[1]==16&&ui.restore.IsEnabled&&!ui.apply.IsEnabled&&ui.Desired().SequenceEqual(new[]{15,16}),"Default buttons");
-  Provider.Check(ui.menus[0].Items.Count==2&&ui.menus[1].Items.Count==3&&(string)ui.menus[1].Items[1]=="NaviFrame 1.0","Menus");
+  Provider.Check(ui.menus[0].Items.Count==3&&(string)ui.menus[0].Items[1]=="Adaptive 4.17"&&ui.menus[1].Items.Count==3&&(string)ui.menus[1].Items[1]=="NaviFrame 1.0","Menus");
   ui.menus[1].SelectedIndex=1;Provider.Check(ui.apply.IsEnabled&&ui.Desired().SequenceEqual(new[]{15,18}),"Upgrade to NaviFrame 1.0, keep Adaptive");
   var root=(FrameworkElement)ui.w.Content;
   root.Measure(new Size(808,625));root.Arrange(new Rect(0,0,808,625));root.UpdateLayout();
@@ -144,8 +144,9 @@ class Center {
    }
   }
   var enc=new PngBitmapEncoder();enc.Frames.Add(BitmapFrame.Create(bmp));using(var s=File.Create("preview.png"))enc.Save(s);
-  ui.menus[0].SelectedIndex=1;ui.menus[1].SelectedIndex=2;Provider.Check(ui.Desired().SequenceEqual(new[]{4,5}),"Both AMD");
+  ui.menus[0].SelectedIndex=2;ui.menus[1].SelectedIndex=2;Provider.Check(ui.Desired().SequenceEqual(new[]{4,5}),"Both AMD");
   ui.menus[1].SelectedIndex=1;Provider.Check(ui.Desired().SequenceEqual(new[]{4,18}),"AMD upscaling, NaviFrame 1.0");
+  ui.menus[0].SelectedIndex=1;Provider.Check(ui.Desired().SequenceEqual(new[]{19,18}),"Adaptive 4.17, NaviFrame 1.0");
   string dir=Directory.CreateDirectory("demo-"+Guid.NewGuid().ToString("N")).FullName;
   var game=new Game(Path.Combine(dir,"sample.exe"));File.WriteAllText(game.Exe,"fixture");
   File.Copy(Path.Combine(live.Dir,Provider.Loader),Path.Combine(dir,Provider.Loader));
@@ -168,7 +169,7 @@ class Center {
   }
   Console.WriteLine("PASS profile save and replace, both live channels");
   int[] states={4,5};
-  foreach(var next in new[]{new[]{4,18},new[]{4,5},new[]{4,18}}){
+  foreach(var next in new[]{new[]{4,18},new[]{19,18},new[]{19,5},new[]{4,5},new[]{19,18},new[]{4,18}}){
    Provider.Apply(game,states,next);
    for(int i=0;i<2;i++)Provider.Check(Provider.Inspect(game,i)==next[i],"Mismatch");
    states=next;
@@ -180,6 +181,8 @@ class Center {
   foreach(var bad in new[]{new[]{14,17},new[]{15,16}}){bool refused=false;try{Provider.Apply(game,states,bad);}catch(IOException){refused=true;}Provider.Check(refused,"Older build installed");}
   Provider.Apply(game,states,new[]{15,18});states=new[]{15,18};
   for(int i=0;i<2;i++)Provider.Check(Provider.Inspect(game,i)==states[i],"Keep Adaptive, upgrade NaviFrame");
+  Provider.Apply(game,states,new[]{19,18});states=new[]{19,18};
+  Provider.Check(Provider.Inspect(game,0)==19,"Upgrade Adaptive 4.15 to 4.17");
   Provider.Apply(game,states,new[]{4,18});states=new[]{4,18};
   Provider.Check(Provider.Inspect(game,0)==4,"Replace Adaptive with AMD");
   using(var locked=File.Open(Provider.Target(game,1),FileMode.Open,FileAccess.Read,FileShare.Read)){

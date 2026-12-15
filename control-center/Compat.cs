@@ -80,7 +80,7 @@ static class Compatibility {
   var panel=new StackPanel{Margin=new Thickness(22)};
   var w=new Window{Title="NaviDirect   /   "+g,Width=505,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,Owner=owner,Background=owner.Background,Content=panel,ResizeMode=ResizeMode.NoResize};
   panel.Children.Add(Text("Game profile",21));panel.Children.Add(Text(Detect(g),13));
-  panel.Children.Add(Text("NaviFrame 1.0 uses automatic fallback. Overrides take effect on the next game launch.",13));
+  panel.Children.Add(Text("Adaptive 4.17 and NaviFrame 1.0 use automatic fallback. Overrides take effect on the next game launch.",13));
   string file=PathFor(g);string[] lines=File.Exists(file)?File.ReadAllLines(file):new string[0];
   string[] keys={"OriginalSR","OriginalFG","FlipMotionY","UseHudless"};
   string[] titles={"Use AMD upscaling only","Use AMD frame generation only","Flip motion vector Y for custom providers","Use the game’s HUD-free image when available"};
